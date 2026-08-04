@@ -105,42 +105,91 @@ export default function Home() {
   }
 
   return (
-    <main style={{ maxWidth: 600, margin: "40px auto", fontFamily: "sans-serif" }}>
-      <h1>Buy Ifeoma a Coffee ☕</h1>
-
-      {!account ? (
-        <button onClick={connectWallet}>Connect Wallet</button>
-      ) : (
-        <p>Connected: {account.slice(0, 6)}...{account.slice(-4)}</p>
-      )}
-
-      {account && chainId !== SEPOLIA_CHAIN_ID && (
-        <div>
-          <p>Wrong network. Please switch to Sepolia.</p>
-          <button onClick={switchNetwork}>Switch to Sepolia</button>
+    <main className="min-h-screen bg-gradient-to-b from-amber-50 to-orange-100 flex justify-center px-4 py-12">
+      <div className="w-full max-w-lg">
+        <div className="text-center mb-8">
+          <span className="text-4xl">☕</span>
+          <h1 className="text-3xl font-bold text-gray-800 mt-2">Buy Ifeoma a Coffee</h1>
+          <p className="text-gray-500 text-sm mt-1">Support her bus timetable site — no middleman.</p>
         </div>
-      )}
 
-      {isOwner && <button onClick={withdraw}>Withdraw balance (owner only)</button>}
+        <div className="bg-white rounded-2xl shadow-md p-6 mb-6">
+          {!account ? (
+            <button onClick={connectWallet} className="w-full bg-amber-500 hover:bg-amber-600 text-white font-semibold py-2.5 rounded-lg transition">
+              Connect Wallet
+            </button>
+          ) : (
+            <p className="text-sm text-gray-600 mb-2">
+              Connected: <span className="font-mono">{account.slice(0, 6)}...{account.slice(-4)}</span>
+            </p>
+          )}
 
-      <form onSubmit={sendTip} style={{ display: "flex", flexDirection: "column", gap: 8, margin: "20px 0" }}>
-        <input placeholder="Your name" value={name} onChange={(e) => setName(e.target.value)} />
-        <textarea placeholder="A short note" maxLength={280} value={message} onChange={(e) => setMessage(e.target.value)} />
-        <input type="number" step="0.0001" min="0" value={amount} onChange={(e) => setAmount(e.target.value)} />
-        <button type="submit">Send Tip</button>
-      </form>
+          {account && chainId !== SEPOLIA_CHAIN_ID && (
+            <div className="mt-3 bg-red-50 border border-red-200 rounded-lg p-3">
+              <p className="text-red-600 text-sm mb-2">Wrong network. Please switch to Sepolia.</p>
+              <button onClick={switchNetwork} className="text-sm bg-red-500 hover:bg-red-600 text-white px-3 py-1.5 rounded-md">
+                Switch to Sepolia
+              </button>
+            </div>
+          )}
 
-      {status && <p>{status}</p>}
+          {isOwner && (
+            <button onClick={withdraw} className="w-full mt-3 bg-gray-800 hover:bg-gray-900 text-white text-sm font-medium py-2 rounded-lg">
+              Withdraw balance (owner only)
+            </button>
+          )}
 
-      <h2>Wall of Supporters</h2>
-      {tips.length === 0 && <p>No tips yet.</p>}
-      {tips.map((t, i) => (
-        <div key={i} style={{ borderBottom: "1px solid #ddd", padding: "8px 0" }}>
-          <strong>{t.name}</strong> tipped {t.amount} ETH
-          <p>{t.message}</p>
-          <small>{t.from.slice(0, 6)}...{t.from.slice(-4)} — {new Date(t.timestamp * 1000).toLocaleString()}</small>
+          <form onSubmit={sendTip} className="flex flex-col gap-3 mt-4">
+            <input
+              placeholder="Your name"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              className="border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400"
+            />
+            <textarea
+              placeholder="A short note"
+              maxLength={280}
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
+              rows={2}
+              className="border border-gray-200 rounded-lg px-3 py-2 text-sm resize-none focus:outline-none focus:ring-2 focus:ring-amber-400"
+            />
+            <div className="flex items-center gap-2">
+              <span className="text-gray-500 text-sm">ETH</span>
+              <input
+                type="number"
+                step="0.0001"
+                min="0"
+                value={amount}
+                onChange={(e) => setAmount(e.target.value)}
+                className="border border-gray-200 rounded-lg px-3 py-2 text-sm flex-1 focus:outline-none focus:ring-2 focus:ring-amber-400"
+              />
+            </div>
+            <button type="submit" className="bg-amber-500 hover:bg-amber-600 text-white font-semibold py-2.5 rounded-lg transition">
+              Send Tip ☕
+            </button>
+          </form>
+
+          {status && <p className="text-sm text-gray-600 mt-3 text-center">{status}</p>}
         </div>
-      ))}
+
+        <h2 className="text-lg font-semibold text-gray-800 mb-3">Wall of Supporters</h2>
+        <div className="space-y-3">
+          {tips.length === 0 && <p className="text-gray-400 text-sm">No tips yet.</p>}
+          {tips.map((t, i) => (
+            <div key={i} className="bg-white rounded-xl shadow-sm p-4">
+              <div className="flex justify-between items-baseline">
+                <span className="font-semibold text-gray-800">{t.name}</span>
+                <span className="text-amber-600 text-sm font-medium">{t.amount} ETH</span>
+              </div>
+              <p className="text-gray-600 text-sm mt-1">{t.message}</p>
+              <p className="text-gray-400 text-xs mt-2">
+                {t.from.slice(0, 6)}...{t.from.slice(-4)} — {new Date(t.timestamp * 1000).toLocaleString()}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
     </main>
   );
 }
