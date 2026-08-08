@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --background: #FFF8F0;
-  --foreground: #3D2C1E;
+  --background: #0C0705;
+  --foreground: #FFF8F0;
   --color-cream: #FFF8F0;
   --color-coffee-brown: #3D2C1E;
   --color-muted-brown: #8B7355;
   --color-warm-yellow: #FFDD57;
   --color-warm-yellow-hover: #FFC933;
   --color-amber: #FFB347;
-  --color-card: #FFFFFF;
+  --color-card: rgba(255, 255, 255, 0.02);
 }
 
 @theme inline {
@@ -41,6 +41,12 @@ html {
   }
 }
 
+/* Subtle pulse glow for decorative elements */
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.7; }
+}
+
 /* Remove spinner from number inputs */
 input[type="number"]::-webkit-inner-spin-button,
 input[type="number"]::-webkit-outer-spin-button {
@@ -50,4 +56,10 @@ input[type="number"]::-webkit-outer-spin-button {
 
 input[type="number"] {
   -moz-appearance: textfield;
+}
+
+/* Placeholder styling for dark theme */
+::placeholder {
+  color: #6B5A48;
+  opacity: 1;
 }

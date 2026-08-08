@@ -9,9 +9,9 @@ const nunito = Nunito({
 });
 
 export const metadata: Metadata = {
-  title: "Buy Me a Coffee — Support Alex Rivera",
+  title: "The Praise Board — Buy Ifeoma a Coffee",
   description:
-    "Show your support by buying Alex a coffee. Every contribution fuels open-source work and great content.",
+    "Support Ifeoma's open-source bus timetable site. Send a tip with a note and see it on the live wall of supporters — decentralized, no middleman.",
 };
 
 export default function RootLayout({
@@ -20,8 +20,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${nunito.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en" className={`${nunito.variable} h-full antialiased dark`}>
+      <body className="min-h-full flex flex-col bg-[#0C0705]">{children}</body>
     </html>
   );
 }
