@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<img width="1580" height="909" alt="image" src="https://github.com/user-attachments/assets/a6cd70e7-a60b-4235-93b5-a92332f421b6" />
 
-## Getting Started
 
-First, run the development server:
+# Buy Ifeoma a Coffee ☕
+
+A trustless tip jar for Ifeoma, who runs a free community bus-timetable site. Commuters connect a wallet, send a small tip with a note, and see it appear instantly on a public wall of supporters — no platform, fees, or middleman.
+
+## How it works
+
+- **Smart contract** (`contracts/BuyMeACoffee.sol`) stores every tip on-chain (sender, name, note, amount, timestamp) and emits a `NewTip` event.
+- **Wall of Supporters** reads directly from the contract's `getTips()` — not a backend database — so every entry is verifiably real and Ifeoma doesn't need to trust anyone running the site.
+- Only the contract owner (Ifeoma's wallet) can withdraw the accumulated balance.
+
+## Stack
+
+- Solidity + Hardhat
+- Next.js + Tailwind CSS
+- ethers.js + MetaMask
+- Deployed on Ethereum Sepolia via QuickNode
+
+## Live deployment
+
+- **Contract address:** `PASTE_DEPLOYED_ADDRESS_HERE`
+- **Network:** Sepolia testnet
+- [View on Etherscan](https://sepolia.etherscan.io/address/PASTE_DEPLOYED_ADDRESS_HERE)
+
+## Running locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Create a `.env` file:
+QUICKNODE_URL=your_quicknode_sepolia_url
+PRIVATE_KEY=your_burner_wallet_private_key
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Compile and deploy the contract:
+```bash
+npx hardhat compile
+npx hardhat run scripts/deploy.js --network sepolia
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Paste the deployed address into `src/lib/contract.js`, then run the app:
+```bash
+npm run dev
+```
 
-## Learn More
+Open `http://localhost:3000`, connect a Sepolia-funded wallet, and send a tip.
 
-To learn more about Next.js, take a look at the following resources:
+## Edge cases handled
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Wallet on the wrong network → prompts a switch to Sepolia
+- Rejected wallet prompt / failed transaction → shown as a status message
+- Note longer than 280 characters → rejected on both frontend and contract
+- No wallet installed → prompts to install MetaMask
