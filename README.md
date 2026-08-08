@@ -1,6 +1,3 @@
-<img width="1580" height="909" alt="image" src="https://github.com/user-attachments/assets/a6cd70e7-a60b-4235-93b5-a92332f421b6" />
-
-
 # Buy Ifeoma a Coffee ☕
 
 A trustless tip jar for Ifeoma, who runs a free community bus-timetable site. Commuters connect a wallet, send a small tip with a note, and see it appear instantly on a public wall of supporters — no platform, fees, or middleman.
