@@ -17,9 +17,9 @@ A trustless tip jar for Ifeoma, who runs a free community bus-timetable site. Co
 
 ## Live deployment
 
-- **Contract address:** `PASTE_DEPLOYED_ADDRESS_HERE`
+- **Contract address:** `0xe694Ca22157dbB4Cf880408A5341CFd046eA8E73`
 - **Network:** Sepolia testnet
-- [View on Etherscan](https://sepolia.etherscan.io/address/PASTE_DEPLOYED_ADDRESS_HERE)
+- [View on Etherscan](https://sepolia.etherscan.io/address/0xe694Ca22157dbB4Cf880408A5341CFd046eA8E73)
 
 ## Running locally
 
